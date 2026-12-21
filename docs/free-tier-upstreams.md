@@ -34,7 +34,7 @@
 | 提供商 | Base URL | 免费额度（清单口径） | 备注 |
 |---|---|---|---|
 | 智谱 Z AI | `https://open.bigmodel.cn/api/paas/v4` | GLM-4.7-Flash 等免费模型，1 并发 | 国内可用，适合做免费层主力 |
-| ModelScope | `https://api-inference.modelscope.cn/v1` | 2,000 RPD 总量，单模型 ≤500 RPD | 需阿里云绑定+实名，动态限额 |
+| ModelScope | `https://api-inference.modelscope.cn/v1` | 魔粒制：每日登录 200 + 绑阿里云 50，按模型档位扣 0.5–2/次，约 125–500 次/天（清单写的 2,000 RPD 已过时） | 需阿里云绑定+实名，非商业体验服务 |
 | SiliconFlow | `https://api.siliconflow.cn/v1` | 个别模型永久免费 | 需实名，免费模型少 |
 | Groq | `https://api.groq.com/openai/v1` | 10 RPM / 100 RPD / 200K TPD | 速度快，额度小 |
 | OpenRouter | `https://openrouter.ai/api/v1` | `:free` 模型 20 RPM / 50 RPD | 充值过 $10 升 1,000 RPD |
@@ -42,6 +42,25 @@
 | Google Gemini | `https://generativelanguage.googleapis.com/v1beta/openai/` | Flash 系免费层 | 区域限制+数据条款，国内直连不可用 |
 | Kilo Code | `https://api.kilo.ai/api/gateway` | 免费池 200 req/hr/IP，无需 Key | 池子变动频繁，可能记录提示词 |
 | OVHcloud | `https://oai.endpoints.kepler.ai.cloud.ovh.net/v1` | 匿名 2 RPM/IP/模型 | EU 机房，适合兜底 |
+
+## 注册拿 Key 清单（2026-12-21 拍板走免费体验层）
+
+顺序按摩擦从小到大，全部本人注册、本人实名，Key 不进聊天不进仓库：
+
+1. **智谱**（先做这个）：open.bigmodel.cn 手机号注册 →
+   个人中心 API Keys → 新建，产品类型选「模型标准 API」
+   （注意别选编程套餐 Key，互不通用）→ 模型 `glm-4.7-flash`
+   （注意别写成收费的 `glm-4.7-flashx`）。实名非强制。
+2. **SiliconFlow**：siliconflow.cn 注册 → 实名认证（支付宝扫脸，
+   免费模型要实名后才全开）→ 控制台 API Keys 新建 →
+   先在价格页确认目标模型标注「免费」再调用，带 `Pro/` 前缀的是收费版。
+3. **ModelScope**（最麻烦，最后）：modelscope.cn 注册 →
+   绑定已实名的阿里云账号 → modelscope.cn/my/myaccesstoken
+   创建 `ms-` 开头令牌。额度是魔粒制且当日过期，
+   且官方定位非商业体验，只作补充渠道。
+
+拿到 Key 后：先填进 Muse 试用空间的管理员渠道里试聊验证，
+正式部署后再填 New API 后台。验证只报成功/失败与模型名，不贴 Key。
 
 ## 接入方式（New API 后台）
 
