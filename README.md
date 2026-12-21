@@ -85,6 +85,7 @@ docker compose logs -f new-api
 │   ├── update.sh        # 备份后更新镜像
 │   └── healthcheck.sh   # 健康检查
 ├── docs/
+│   ├── selection.md     # 选型记录：候选对比与在官方基础上的全部改动
 │   └── operations.md    # 运营手册：定价、CDK 分发、故障处理、合规
 ├── AGENTS.md            # 给维护 agent 的规则与状态（接手先读）
 └── README.md
@@ -111,4 +112,6 @@ docker compose logs -f new-api
 ## 状态
 
 - 2026-12-21：仓库建立，部署配置与文档就绪；尚未购买 VPS/域名，未正式部署。
+- 2026-12-21：补选型记录 docs/selection.md（New API vs One API/LiteLLM/Portkey），
+  compose 与官方对齐（healthcheck、NODE_NAME、默认中文）。
 - 试用版（功能演示）在 Muse 的「反代网站」空间里，与本仓库相互独立。

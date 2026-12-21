@@ -13,6 +13,8 @@ services:
       - TZ=Asia/Shanghai
       - ERROR_LOG_ENABLED=true
       - BATCH_UPDATE_ENABLED=true
+      - NODE_NAME=new-api-node-1
+      - DEFAULT_LANGUAGE=zh-CN
       # HTTPS 域名确定后取消下面两行注释，并改成你的域名
       # - SESSION_COOKIE_SECURE=true
       # - SESSION_COOKIE_TRUSTED_URL=https://api.example.com
@@ -25,6 +27,11 @@ services:
     # 只绑本机，由 Caddy 对外；不要直接把 3000 暴露公网
     ports:
       - "127.0.0.1:3000:3000"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O - http://localhost:3000/api/status | grep -o '\"success\":\\s*true' || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
 
   postgres:
     image: postgres:15
