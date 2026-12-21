@@ -1,0 +1,18 @@
+# 密钥与环境
+.env
+*.key
+*.pem
+
+# 运行时数据（永不提交）
+data/
+pgdata/
+redisdata/
+logs/
+backups/
+caddydata/
+caddyconfig/
+
+# 系统与编辑器
+.DS_Store
+.idea/
+.vscode/

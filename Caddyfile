@@ -1,0 +1,5 @@
+# 把 api.example.com 改成你的域名，并先把域名 A 记录解析到服务器 IP。
+# Caddy 会自动申请 HTTPS 证书。
+api.example.com {
+	reverse_proxy new-api:3000
+}
